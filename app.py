@@ -3,7 +3,8 @@ import argparse
 import re
 import subprocess
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
+from vendor_profile import FIELDS, describe_comparison, read_lighting_profile
 
 ID_RE = re.compile(r'\bVID_([0-9a-f]{4})&PID_([0-9a-f]{4})', re.I)
 
@@ -64,15 +65,48 @@ def ui():
         ttk.Combobox(observations, state='readonly',
                      values=('Sin probar', 'Sí, se apaga', 'No, sigue encendido')).grid(row=row, column=1, sticky='ew')
         observations.grid_slaves(row=row, column=1)[0].current(0)
+    def compare_profiles():
+        kinds = [('Perfiles del fabricante', '*.prof'), ('Todos los archivos', '*')]
+        before = filedialog.askopenfilename(title='Perfil antes de cambiar el ajuste', filetypes=kinds)
+        if not before:
+            return
+        after = filedialog.askopenfilename(title='Perfil después de cambiar el ajuste', filetypes=kinds)
+        if not after:
+            return
+        try:
+            result = describe_comparison(before, after)
+        except (OSError, ValueError):
+            messagebox.showerror('No se pudo comparar', 'Revisa que ambos archivos sean perfiles legibles.')
+            return
+        messagebox.showinfo('Comparación RGB (solo lectura)', result)
+
+    ttk.Button(main, text='Comparar dos perfiles RGB…', command=compare_profiles).pack(anchor='w', pady=(12, 0))
     ttk.Label(main, text='No envía comandos HID, no cambia ajustes y no guarda datos.',
               wraplength=560).pack(anchor='w', pady=(13, 0))
     root.mainloop()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--probe', action='store_true', help='listar VID:PID sin abrir la ventana')
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument('--probe', action='store_true', help='listar VID:PID sin abrir la ventana')
+    actions.add_argument("--vendor-profile", metavar="FILE", help="leer campos RGB de un perfil oficial sin modificarlo")
+    actions.add_argument('--compare-profiles', nargs=2, metavar=('ANTES', 'DESPUÉS'),
+                         help='comparar dos perfiles exportados sin modificar archivos ni ratón')
     args = parser.parse_args()
-    if args.probe:
+    if args.compare_profiles:
+        try:
+            print(describe_comparison(*args.compare_profiles))
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    elif args.vendor_profile:
+        try:
+            fields = read_lighting_profile(args.vendor_profile)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        for name in FIELDS:
+            print(f'{name}={fields.get(name, "no disponible")}')
+        print('Valores del archivo, no estado activo del ratón.')
+    elif args.probe:
         print('\n'.join(sorted(mouse_ids())) or 'Sin ratones USB identificables.')
     else:
         ui()

@@ -11,6 +11,12 @@ Con Python 3 y Tk instalados:
 
 La app usa el inventario de solo lectura de Windows, no envía comandos al ratón ni transmite datos. El identificador de un receptor puede ser compartido por varios modelos; Bluetooth puede no exponer un VID:PID USB en esta consulta. Para aislar la prueba del cable, retira primero el receptor y comprueba la iluminación mientras mueves el ratón sobre una superficie normal.
 
+## Comparar perfiles RGB sin conectar el ratón
+
+Abre **Comparar dos perfiles RGB…** o ejecuta `py app.py --compare-profiles antes.prof despues.prof` con dos perfiles exportados desde el software oficial. Solo se muestran tres campos de iluminación, sin copiar macros ni guardar cambios. Puedes inspeccionar un único perfil con `py app.py --vendor-profile antes.prof`.
+
+La comparación muestra lo que contienen los archivos; no indica qué acepta el firmware ni modifica el estado del ratón. En una unidad probada, el RGB se mantiene al moverla por USB-C y se apaga al moverla en los dos modos inalámbricos: 2,4 GHz, incluso con color fijo, y Bluetooth.
+
 ## Hoja de ruta
 
 1. Confirmar el comportamiento y la identidad en cable, 2,4 GHz y Bluetooth.

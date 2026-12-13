@@ -1,0 +1,26 @@
+name: Pruebas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  unittest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Instala Tk en Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-tk
+      - name: Pruebas en Ubuntu
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 -m unittest -v
+      - name: Pruebas en Windows
+        if: runner.os == 'Windows'
+        run: python -m unittest -v
