@@ -24,6 +24,22 @@ def mouse_ids():
         raise RuntimeError(f'Windows no pudo enumerar los ratones (código {result.returncode}).')
     return parse_ids(result.stdout.decode('ascii', errors='replace'))
 
+OBSERVED_RGB = (
+    ('Cable USB-C', 'Sigue encendido'),
+    ('Receptor 2,4 GHz', 'Se apaga incluso con color fijo'),
+    ('Bluetooth', 'Se apaga'),
+)
+
+def evidence_text():
+    return '\n'.join((
+        'RGB al mover una unidad probada (no es una lectura actual):',
+        *(f'{mode}: {result}.' for mode, result in OBSERVED_RGB),
+        '',
+        'El inventario detecta candidatos; si no hay lectura, el RGB es desconocido.',
+        'Los perfiles son archivos, no el estado activo.',
+        'No sabemos si el RGB continuo puede activarse en inalámbrico.',
+    ))
+
 def ui():
     root = tk.Tk()
     root.title('MM-SK Studio · Diagnóstico')
@@ -81,6 +97,9 @@ def ui():
         messagebox.showinfo('Comparación RGB (solo lectura)', result)
 
     ttk.Button(main, text='Comparar dos perfiles RGB…', command=compare_profiles).pack(anchor='w', pady=(12, 0))
+    ttk.Button(main, text='Ver resultados de una unidad probada…',
+               command=lambda: messagebox.showinfo('Evidencia previa · RGB en movimiento',
+                                                   evidence_text(), parent=root)).pack(anchor='w', pady=(5, 0))
     ttk.Label(main, text='No envía comandos HID, no cambia ajustes y no guarda datos.',
               wraplength=560).pack(anchor='w', pady=(13, 0))
     root.mainloop()
@@ -92,6 +111,7 @@ def main():
     actions.add_argument("--vendor-profile", metavar="FILE", help="leer campos RGB de un perfil oficial sin modificarlo")
     actions.add_argument('--compare-profiles', nargs=2, metavar=('ANTES', 'DESPUÉS'),
                          help='comparar dos perfiles exportados sin modificar archivos ni ratón')
+    actions.add_argument('--evidence', action='store_true', help='mostrar pruebas previas sin consultar hardware')
     args = parser.parse_args()
     if args.compare_profiles:
         try:
@@ -106,6 +126,8 @@ def main():
         for name in FIELDS:
             print(f'{name}={fields.get(name, "no disponible")}')
         print('Valores del archivo, no estado activo del ratón.')
+    elif args.evidence:
+        print(evidence_text())
     elif args.probe:
         print('\n'.join(sorted(mouse_ids())) or 'Sin ratones USB identificables.')
     else:
