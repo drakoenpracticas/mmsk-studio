@@ -12,6 +12,12 @@ Con Python 3 y Tk instalados:
 
 La app usa el inventario de solo lectura de Windows, no envía comandos al ratón ni transmite datos. El identificador de un receptor puede ser compartido por varios modelos; Bluetooth puede no exponer un VID:PID USB en esta consulta. No detectar el ratón o el receptor no indica que el RGB esté apagado.
 
+## Comparar el inventario sin el ratón conectado
+
+Si ya tienes dos capturas de `--probe`, puedes compararlas sin consultar Windows ni el ratón. Para generar nuevas capturas en Windows, puedes usar `py app.py --probe > antes.txt` y guardar el segundo estado como `despues.txt`. Compara con `py app.py --compare-inventory antes.txt despues.txt`.
+
+Se aceptan UTF-8 y UTF-16 con BOM (redirección de Windows PowerShell). Solo se admiten identificadores VID:PID o el mensaje de inventario vacío de la app; no uses volcados completos de Windows. La diferencia identifica candidatos, no el modelo, la cantidad de dispositivos que comparten un identificador ni el estado de iluminación.
+
 ## Comparar perfiles RGB sin conectar el ratón
 
 Abre **Comparar dos perfiles RGB…** o ejecuta `py app.py --compare-profiles antes.prof despues.prof` con dos perfiles exportados desde el software oficial. Solo se muestran tres campos de iluminación, sin copiar macros ni guardar cambios. Puedes inspeccionar un único perfil con `py app.py --vendor-profile antes.prof`.
