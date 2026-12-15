@@ -4,6 +4,7 @@ import re
 import subprocess
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
+from inventory_snapshot import compare_snapshots
 from vendor_profile import FIELDS, describe_comparison, read_lighting_profile
 
 ID_RE = re.compile(r'\bVID_([0-9a-f]{4})&PID_([0-9a-f]{4})', re.I)
@@ -112,8 +113,15 @@ def main():
     actions.add_argument('--compare-profiles', nargs=2, metavar=('ANTES', 'DESPUÉS'),
                          help='comparar dos perfiles exportados sin modificar archivos ni ratón')
     actions.add_argument('--evidence', action='store_true', help='mostrar pruebas previas sin consultar hardware')
+    actions.add_argument('--compare-inventory', nargs=2, metavar=('ANTES', 'DESPUÉS'),
+                         help='comparar dos capturas de --probe guardadas en archivos')
     args = parser.parse_args()
-    if args.compare_profiles:
+    if args.compare_inventory:
+        try:
+            print(compare_snapshots(*args.compare_inventory))
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    elif args.compare_profiles:
         try:
             print(describe_comparison(*args.compare_profiles))
         except (OSError, ValueError) as error:
