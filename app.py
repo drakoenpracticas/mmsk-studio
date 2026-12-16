@@ -41,6 +41,43 @@ def evidence_text():
         'No sabemos si el RGB continuo puede activarse en inalámbrico.',
     ))
 
+def compare_saved_inventory(parent):
+    kinds = [('Capturas de inventario', '*.txt'), ('Todos los archivos', '*')]
+    before = filedialog.askopenfilename(parent=parent, title='Captura de inventario anterior',
+                                         filetypes=kinds)
+    if not before:
+        return
+    after = filedialog.askopenfilename(parent=parent, title='Captura de inventario posterior',
+                                        filetypes=kinds)
+    if not after:
+        return
+    try:
+        result = compare_snapshots(before, after)
+    except OSError:
+        messagebox.showerror('No se pudo comparar', 'No se pudieron leer ambas capturas.',
+                             parent=parent)
+        return
+    except ValueError as error:
+        # The parser reports format constraints, never raw file content.
+        messagebox.showerror('Captura no válida', str(error), parent=parent)
+        return
+    window = tk.Toplevel(parent)
+    window.title('Comparación de capturas guardadas')
+    window.transient(parent)
+    window.minsize(420, 230)
+    body = ttk.Frame(window, padding=12)
+    body.pack(fill='both', expand=True)
+    view = tk.Text(body, height=10, width=58, wrap='word')
+    scrollbar = ttk.Scrollbar(body, orient='vertical', command=view.yview)
+    view.configure(yscrollcommand=scrollbar.set)
+    scrollbar.pack(side='right', fill='y')
+    view.pack(side='left', fill='both', expand=True)
+    view.insert('1.0', result)
+    view.configure(state='disabled')
+    ttk.Button(window, text='Cerrar', command=window.destroy).pack(pady=(0, 10))
+    window.bind('<Escape>', lambda event: window.destroy())
+
+
 def ui():
     root = tk.Tk()
     root.title('MM-SK Studio · Diagnóstico')
@@ -98,6 +135,8 @@ def ui():
         messagebox.showinfo('Comparación RGB (solo lectura)', result)
 
     ttk.Button(main, text='Comparar dos perfiles RGB…', command=compare_profiles).pack(anchor='w', pady=(12, 0))
+    ttk.Button(main, text='Comparar capturas guardadas…',
+               command=lambda: compare_saved_inventory(root)).pack(anchor='w', pady=(5, 0))
     ttk.Button(main, text='Ver resultados de una unidad probada…',
                command=lambda: messagebox.showinfo('Evidencia previa · RGB en movimiento',
                                                    evidence_text(), parent=root)).pack(anchor='w', pady=(5, 0))
