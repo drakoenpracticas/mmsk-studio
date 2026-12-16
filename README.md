@@ -14,7 +14,7 @@ La app usa el inventario de solo lectura de Windows, no envía comandos al rató
 
 ## Comparar el inventario sin el ratón conectado
 
-Si ya tienes dos capturas de `--probe`, puedes compararlas sin consultar Windows ni el ratón. Para generar nuevas capturas en Windows, puedes usar `py app.py --probe > antes.txt` y guardar el segundo estado como `despues.txt`. Compara con `py app.py --compare-inventory antes.txt despues.txt`.
+Si ya tienes dos capturas de `--probe`, puedes compararlas sin consultar Windows ni el ratón. Para generar nuevas capturas en Windows, puedes usar `py app.py --probe > antes.txt` y guardar el segundo estado como `despues.txt`. En la ventana, selecciona **Comparar capturas guardadas…** y elige los dos archivos en ese orden. También puedes usar `py app.py --compare-inventory antes.txt despues.txt`.
 
 Se aceptan UTF-8 y UTF-16 con BOM (redirección de Windows PowerShell). Solo se admiten identificadores VID:PID o el mensaje de inventario vacío de la app; no uses volcados completos de Windows. La diferencia identifica candidatos, no el modelo, la cantidad de dispositivos que comparten un identificador ni el estado de iluminación.
 
