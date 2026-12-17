@@ -36,6 +36,24 @@ La comparación muestra lo que contienen los archivos; no indica qué acepta el 
 
 La vista no detecta luces ni identifica un límite de firmware. Que en esa unidad se apague en inalámbrico no demuestra que sea imposible cambiar ese comportamiento.
 
+## Emparejamiento Bluetooth y opciones del software oficial
+
+Si el MM-SK no aparece al añadir un dispositivo en Windows:
+
+1. Pon el selector del ratón en **BT**.
+2. Mantén pulsados a la vez el botón izquierdo, la rueda (como botón) y el botón derecho durante **3 segundos**, hasta que el indicador parpadee.
+3. En Windows, abre **Configuración → Bluetooth y dispositivos → Agregar dispositivo → Bluetooth**. El manual no indica con qué nombre se anuncia el ratón.
+
+| Conexión | ¿Se pueden configurar los ajustes desde el software oficial de Windows? |
+| --- | --- |
+| USB-C (cable) | Sí |
+| Receptor 2,4 GHz (2.4GPRO) | Sí |
+| Bluetooth | No |
+
+El manual indica que los ajustes se guardan en el ratón. Eso no garantiza que todos los efectos se comporten igual en Bluetooth: el parpadeo indica emparejamiento, no que el RGB decorativo pueda quedarse encendido durante el movimiento.
+
+Fuentes: [ficha oficial de Mars Gaming](https://marsgaming.eu/es/ratones/raton-gaming-inalambrico-vertical-mm-sk) y [manual del MM-SK (fig. 2 y sección de software)](https://gzhls.at/blob/ldb/1/6/d/7/257c41ba28f0a16f147c2e103d76b238ef22.pdf).
+
 ## Hoja de ruta
 
 1. Verificar la identidad por modo antes de probar cualquier control.
