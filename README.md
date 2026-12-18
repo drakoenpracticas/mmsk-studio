@@ -4,7 +4,9 @@ Utilidad comunitaria para Windows, no afiliada a Mars Gaming. Este MVP compara e
 
 ## Abrir y verificar
 
-Con Python 3 y Tk instalados:
+En Windows, descarga el ZIP desde **Code → Download ZIP**, extráelo completo y haz doble clic en `Abrir-MM-SK-Studio.cmd`. Necesitas Python 3, su lanzador `py` y Tcl/Tk. No instala nada ni requiere permisos de administrador. Para comprobar los requisitos sin abrir la ventana, ejecuta `Abrir-MM-SK-Studio.cmd --check`.
+
+También puedes usar estos comandos:
 - `py app.py` abre la ventana.
 - `py app.py --probe` muestra candidatos por VID:PID, sin números de serie.
 - `py app.py --evidence` muestra pruebas previas, sin consultar hardware.
